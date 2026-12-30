@@ -822,7 +822,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             #print-table th, #print-table td { border: 1px solid #888; padding: 4px; text-align: center; }
             #print-table th { background: #0E7C66; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         }
-    </style>
+    #quick-aid::-webkit-calendar-picker-indicator, #delivery-aid::-webkit-calendar-picker-indicator { display: none !important; }
+</style>
 </head>
 <body>
 
@@ -1016,13 +1017,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                     </div>
                 </div>
 
-                <div class="card">
-                    <h3 style="font-size:14.5px; font-weight:800; margin-bottom:12px; display:flex; align-items:center; gap:6px;">
-                        <svg width="16" height="16" style="color:var(--brand-500);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
-                        <span>توزيع المستفيدين حسب الفئة</span>
-                    </h3>
-                    <div id="category-breakdown-list" style="display:flex; flex-direction:column; gap:10px; font-size:13px;"></div>
-                </div>
             </div>
 
             <!-- Recent Distributions Feed -->
@@ -1085,17 +1079,17 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                 <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
                     <h2 style="font-weight:900; font-size:17.5px; display:flex; align-items:center; gap:8px;">
                         <svg width="22" height="22" style="color:var(--brand-500);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-                        <span>التحقق الفوري من هوية المستفيد</span>
+                        <span>التحقق الفوري من المستفيد</span>
                     </h2>
-                    <span class="badge badge-neutral">هوية وطنية • اسم • رقم تسلسلي</span>
+                    <span class="badge badge-neutral">اسم • رقم تسلسلي</span>
                 </div>
 
-                <p style="font-size:13px; color:var(--text-muted);">ابحث بالاسم أو الهوية واضغط على زر <strong style="color:var(--emerald-600);">«تم التسليم ✓»</strong> مباشرة لتوثيق الصرف فوراً دون الحاجة لفتح البطاقة.</p>
+                <p style="font-size:13px; color:var(--text-muted);">ابحث بالاسم أو الرقم التسلسلي واضغط على زر <strong style="color:var(--emerald-600);">«تم التسليم ✓»</strong> مباشرة لتوثيق الصرف فوراً دون الحاجة لفتح البطاقة.</p>
 
                 <!-- Search Input -->
                 <div class="search-wrap">
                     <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    <input type="text" id="dist-search-input" oninput="debouncedDistSearch(this.value)" onkeydown="handleDistSearchKeydown(event)" autocomplete="off" placeholder="ابحث برقم الهوية، الاسم الرباعي، أو AID-1001..." class="search-input-lg">
+                    <input type="text" id="dist-search-input" oninput="debouncedDistSearch(this.value)" onkeydown="handleDistSearchKeydown(event)" autocomplete="off" placeholder="الاسم أو الرقم التسلسلي..." class="search-input-lg">
                     <button type="button" id="btn-clear-dist-search" onclick="clearDistSearch()" class="clear-search-btn hidden" title="مسح البحث">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
                     </button>
@@ -1132,7 +1126,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             <div class="card" style="display:flex; flex-direction:column; gap:10px;">
                 <div class="search-wrap">
                     <svg class="search-icon" width="16" height="16" style="color:var(--text-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    <input type="text" id="rec-search-input" oninput="debouncedResetPagination('recipients')" placeholder="بحث بالاسم، الهوية، أو الرقم التسلسلي..." class="input-field" style="padding-right:38px;">
+                    <input type="text" id="rec-search-input" oninput="debouncedResetPagination('recipients')" placeholder="بحث بالاسم أو الرقم التسلسلي..." class="input-field" style="padding-right:38px;">
                 </div>
                 <div class="two-col-grid" style="gap:8px;">
                     <select id="rec-filter-distributor" onchange="resetPaginationAndRender('recipients')" class="select-field">
@@ -1198,17 +1192,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                 <div class="two-col-grid" style="gap:8px;">
                     <div class="search-wrap">
                         <svg class="search-icon" width="16" height="16" style="color:var(--text-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                        <input type="text" id="ben-search-input" oninput="debouncedResetPagination('beneficiaries')" placeholder="بحث بالاسم، رقم الهوية، أو الرقم التسلسلي..." class="input-field" style="padding-right:38px;">
+                        <input type="text" id="ben-search-input" oninput="debouncedResetPagination('beneficiaries')" placeholder="بحث بالاسم أو الرقم التسلسلي..." class="input-field" style="padding-right:38px;">
                     </div>
                     <div>
                         <input type="hidden" id="filter-status" value="all">
-                        <select id="filter-category" onchange="resetPaginationAndRender('beneficiaries')" class="select-field">
-                            <option value="all">جميع الفئات</option>
-                            <option value="نازحين">نازحين</option>
-                            <option value="أيتام">أيتام</option>
-                            <option value="ذوي احتياجات خاصة">ذوي احتياجات خاصة</option>
-                            <option value="أسر متضررة">أسر متضررة</option>
-                        </select>
                     </div>
                 </div>
             </div>
@@ -1373,10 +1360,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                 </div>
                 <div class="two-col-grid" style="gap:10px;">
                     <div>
-                        <label style="display:block; font-size:13.5px; font-weight:800; margin-bottom:4px;">رقم الهوية / الوثيقة <span style="color:var(--red-600);">*</span></label>
-                        <input type="text" id="input-ben-nid" placeholder="901234567" class="input-field mono">
-                    </div>
-                    <div>
                         <label style="display:block; font-size:12.5px; font-weight:800; margin-bottom:4px;">عدد أفراد الأسرة</label>
                         <input type="number" min="1" id="input-ben-members" class="input-field mono">
                     </div>
@@ -1384,19 +1367,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                         <label style="display:block; font-size:13.5px; font-weight:800; margin-bottom:4px;">رقم الهاتف</label>
                         <input type="tel" id="input-ben-phone" placeholder="0599000000" class="input-field mono">
                     </div>
-                </div>
-                <div>
-                    <label style="display:block; font-size:13.5px; font-weight:800; margin-bottom:4px;">الفئة / التصنيف</label>
-                    <select id="input-ben-category" class="select-field">
-                        <option value="نازحين">نازحين</option>
-                        <option value="أيتام">أيتام</option>
-                        <option value="ذوي احتياجات خاصة">ذوي احتياجات خاصة</option>
-                        <option value="أسر متضررة">أسر متضررة</option>
-                    </select>
-                </div>
-                <div>
-                    <label style="display:block; font-size:13.5px; font-weight:800; margin-bottom:4px;">العنوان التفصيلي / المربع السكني</label>
-                    <input type="text" id="input-ben-address" placeholder="مخيم الأمل - بلوك B - خيمة 14" class="input-field">
                 </div>
                 <div style="display:flex; gap:8px; padding-top:6px;">
                     <button type="submit" class="btn btn-brand" style="flex:1; padding:12px;">حفظ البيانات</button>
@@ -1445,14 +1415,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                         <select id="map-col-name" onchange="rebuildExcelPreview()" class="select-field" style="padding:8px;"></select>
                     </div>
                     <div>
-                        <label style="display:block; font-size:12.5px; font-weight:800; margin-bottom:4px;">رقم الهوية</label>
-                        <select id="map-col-nid" onchange="rebuildExcelPreview()" class="select-field" style="padding:8px;"></select>
-                    </div>
-                    <div>
-                        <label style="display:block; font-size:12.5px; font-weight:800; margin-bottom:4px;">الفئة / المخيم</label>
-                        <select id="map-col-category" onchange="rebuildExcelPreview()" class="select-field" style="padding:8px;"></select>
-                    </div>
-                    <div>
                         <label style="display:block; font-size:12.5px; font-weight:800; margin-bottom:4px;">عدد أفراد الأسرة</label>
                         <select id="map-col-members" onchange="rebuildExcelPreview()" class="select-field" style="padding:8px;"></select>
                     </div>
@@ -1481,7 +1443,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                             <span id="excel-summary-new" class="mono" style="color:var(--emerald-600);">0</span> جديد •
                             <span id="excel-summary-dup" class="mono" style="color:var(--amber-600);">0</span> مكرر
                         </p>
-                        <p id="excel-dup-alert-text" class="hidden" style="font-size:11.5px; color:var(--amber-700);">تنبيه: تم اكتشاف صفوف مكررة حسب رقم الهوية أو الرقم التسلسلي.</p>
+                        <p id="excel-dup-alert-text" class="hidden" style="font-size:11.5px; color:var(--amber-700);">تنبيه: تم اكتشاف صفوف مكررة حسب الاسم أو الرقم التسلسلي.</p>
                     </div>
 
                     <div style="display:flex; align-items:center; gap:6px;">
@@ -1489,7 +1451,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                         <select id="excel-duplicate-action" onchange="rebuildExcelPreview()" class="select-field" style="padding:6px 10px; font-size:12.5px; width:auto;">
                             <option value="skip">تجاهل المكرر</option>
                             <option value="update">تحديث المكرر</option>
-                            <option value="add_all">إضافة الكل</option>
                         </select>
                     </div>
                 </div>
@@ -1500,8 +1461,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                             <tr>
                                 <th>الحالة</th>
                                 <th>الاسم الكامل</th>
-                                <th>رقم الهوية</th>
-                                <th>الفئة</th>
                                 <th>الهاتف</th>
                                 <th>الرقم التسلسلي</th>
                             </tr>
@@ -1531,16 +1490,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                 <div style="padding:18px; display:flex; flex-direction:column; align-items:center; text-align:center;">
                     <span id="card-ben-code" class="mono" style="font-size:12.5px; font-weight:800; background:#f1f5f9; color:#0f172a; padding:4px 12px; border-radius:999px; margin-bottom:8px; border:1px solid #e2e8f0;">ID: AID-1001</span>
                     <h4 id="card-ben-name" style="font-weight:900; font-size:18.5px; line-height:1.4;">اسم المستفيد</h4>
-                    <div style="width:100%; margin-top:14px; padding-top:12px; border-top:1px dashed #cbd5e1; display:flex; flex-direction:column; gap:8px; text-align:right; font-size:13px;">
-                        <div style="background:#f8fafc; padding:10px; border-radius:12px; border:1px solid #e2e8f0; display:flex; justify-content:space-between;">
-                            <span style="color:#64748b;">رقم الهوية الوطنية:</span>
-                            <strong id="card-ben-nid" class="mono" style="font-weight:900;">000000000</strong>
-                        </div>
-                        <div style="background:#f8fafc; padding:10px; border-radius:12px; border:1px solid #e2e8f0;">
-                            <span style="color:#64748b; display:block; margin-bottom:2px;">الفئة / العنوان:</span>
-                            <strong id="card-ben-meta" style="font-weight:800;">-</strong>
-                        </div>
-                    </div>
                 </div>
             </div>
 
@@ -1609,7 +1558,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             <div style="display:flex; align-items:center; justify-content:space-between; padding-bottom:12px; border-bottom:1px solid var(--border-color);">
                 <div>
                     <h3 style="font-weight:900; font-size:17.5px;">ترتيب الأعمدة عند التصدير</h3>
-                    <p style="font-size:12.5px; color:var(--text-muted);">رتّب الأعمدة بالأزرار ↑ ↓ وحدد ما تريد تصديره (بدون رقم الهوية)</p>
+                    <p style="font-size:12.5px; color:var(--text-muted);">رتّب الأعمدة بالأزرار ↑ ↓ وحدد ما تريد تصديره</p>
                 </div>
                 <button type="button" onclick="closeModal('modal-export-columns')" class="icon-btn" style="width:34px; height:34px; border-radius:50%;">✕</button>
             </div>
@@ -1634,13 +1583,13 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             { key: 'index', label: 'م', width: 7, enabled: true },
             { key: 'id', label: 'الرقم التسلسلي (ID)', width: 18, enabled: true },
             { key: 'name', label: 'الاسم الرباعي', width: 34, enabled: true },
-            { key: 'category', label: 'الفئة', width: 18, enabled: true },
             { key: 'phone', label: 'رقم الهاتف', width: 16, enabled: true },
             { key: 'status', label: 'حالة الاستلام', width: 16, enabled: true },
             { key: 'timestamp', label: 'تاريخ ووقت الاستلام', width: 22, enabled: true },
             { key: 'distributor', label: 'اسم الموزع / النقطة', width: 24, enabled: true },
             { key: 'signature', label: 'التوقيع الإلكتروني', width: 16, enabled: true },
-            { key: 'notes', label: 'ملاحظات ميدانية', width: 26, enabled: true }
+            { key: 'aidType', label: 'نوع المساعدة', width: 22, enabled: true },
+      { key: 'notes', label: 'ملاحظات ميدانية', width: 26, enabled: true }
         ];
 
         let tempExportCols = [];
@@ -1733,13 +1682,13 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                 case 'index': return ctx.idx + 1;
                 case 'id': return ctx.ben ? ctx.ben.id : (ctx.del?.beneficiaryId || '-');
                 case 'name': return ctx.ben ? ctx.ben.name : 'مستفيد محذوف';
-                case 'category': return ctx.ben ? (ctx.ben.category || '-') : '-';
                 case 'phone': return ctx.ben ? (ctx.ben.phone || '-') : '-';
                 case 'status': return ctx.del ? 'تم التسليم' : 'لم يستلم';
                 case 'timestamp': return ctx.del ? formatDateTime(ctx.del.timestamp) : '-';
                 case 'distributor': return ctx.del ? (ctx.del.distributor || 'غير محدد') : '-';
                 case 'signature': return ctx.del ? (ctx.del.hasSignature ? 'موقّع' : 'بدون توقيع') : '-';
-                case 'notes': return ctx.del ? (ctx.del.notes || '-') : '-';
+                case 'aidType': return ctx.del ? (ctx.del.aidType || ctx.cycle?.type || '-') : '-';
+      case 'notes': return ctx.del ? (ctx.del.notes || '-') : '-';
                 default: return '-';
             }
         }
@@ -2357,11 +2306,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             const remainingCount = Math.max(0, totalFamilies - deliveredCount);
             const percent = totalFamilies > 0 ? Math.round((deliveredCount / totalFamilies) * 100) : 0;
 
-            const catCounts = {};
-            for (let i = 0; i < appState.beneficiaries.length; i++) {
-                const cat = appState.beneficiaries[i].category || 'أخرى';
-                catCounts[cat] = (catCounts[cat] || 0) + 1;
-            }
 
             document.getElementById('stat-total').textContent = totalFamilies;
             document.getElementById('stat-delivered').textContent = deliveredCount;
@@ -2372,27 +2316,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             document.getElementById('dash-hero-fraction').textContent = `${deliveredCount} / ${totalFamilies} أسرة`;
             document.getElementById('dash-hero-progress-bar').style.width = `${percent}%`;
 
-            // Category Breakdown
-            const catContainer = document.getElementById('category-breakdown-list');
-            const catEntries = Object.entries(catCounts).sort((a, b) => b[1] - a[1]).slice(0, 6);
-            if (catEntries.length === 0) {
-                catContainer.innerHTML = `<p style="color:var(--text-muted);">لا توجد بيانات مستفيدين بعد.</p>`;
-            } else {
-                catContainer.innerHTML = catEntries.map(([cat, count]) => {
-                    const catPercent = totalFamilies > 0 ? Math.round((count / totalFamilies) * 100) : 0;
-                    return `
-                        <div>
-                            <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:4px;">
-                                <span>${escapeHtml(cat)}</span>
-                                <span class="mono" style="color:var(--text-muted);">${count} أسرة (${catPercent}%)</span>
-                            </div>
-                            <div class="progress-track light-track" style="height:6px; margin-top:0;">
-                                <div class="progress-fill brand" style="width: ${catPercent}%"></div>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            }
 
             // Recent Deliveries List
             const recentList = document.getElementById('recent-deliveries-list');
@@ -2417,7 +2340,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                                 <div style="min-width:0;">
                                     <p style="font-weight:800; font-size:14.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${ben ? escapeHtml(ben.name) : 'مستفيد محذوف'}</p>
                                     <p style="font-size:12.5px; color:var(--text-muted);">
-                                        هوية: <span class="mono">${ben ? escapeHtml(ben.nationalId) : '-'}</span>
+                                        رقم: <span class="mono">${ben ? escapeHtml(ben.id) : '-'}</span>
                                         ${del.distributor ? ` • <strong style="color:var(--brand-500);">${escapeHtml(del.distributor)}</strong>` : ''}
                                     </p>
                                 </div>
@@ -2479,7 +2402,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             const filteredDeliveries = cycleDeliveries.filter(del => {
                 const ben = benMap.get(del.beneficiaryId);
                 const benName = (ben?.name || '').toLowerCase();
-                const benNid = (ben?.nationalId || '').toLowerCase();
                 const benId = (ben?.id || del.beneficiaryId || '').toLowerCase();
 
                 const matchesQuery = !q || benName.includes(q) || benNid.includes(q) || benId.includes(q);
@@ -2513,13 +2435,13 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                                 <span class="badge badge-emerald mono" style="border-radius:8px;">${serialOrder}</span>
                                 <h3 style="font-weight:900; font-size:16px;">${ben ? escapeHtml(ben.name) : 'مستفيد غير موجود بالسجل'}</h3>
                                 <span class="badge badge-neutral mono">${ben ? escapeHtml(ben.id) : escapeHtml(del.beneficiaryId)}</span>
-                                <span class="badge badge-brand">${escapeHtml(cycle.type)}</span>
+                                <span class="badge badge-brand">${escapeHtml(del.aidType || cycle.type)}</span>
                             </div>
 
                             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px; font-size:13px; color:var(--text-muted);">
                                 <span style="display:inline-flex; align-items:center; gap:4px;">
                                     ${SVG_ICONS.idCard}
-                                    <span>الهوية: <strong class="mono">${ben ? escapeHtml(ben.nationalId) : '-'}</strong></span>
+                                    <span>الرقم: <strong class="mono">${ben ? escapeHtml(ben.id) : '-'}</strong></span>
                                 </span>
                                 <span style="display:inline-flex; align-items:center; gap:4px; color:var(--emerald-600); font-weight:800;">
                                     ${SVG_ICONS.clock}
@@ -2591,14 +2513,14 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             const deliveredCount = appState.beneficiaries.filter(b => deliveredBenIds.has(b.id)).length;
             const percent = totalFamilies > 0 ? Math.round((deliveredCount / totalFamilies) * 100) : 0;
 
-            const activeCols = getExportColumns().filter(c => c.enabled);
+            const activeCols = getExportColumns().filter(c => c.enabled).filter((c, _, all) => c.key !== 'aidType' || !all.some(x => x.key === 'status'));
             const headers = activeCols.map(c => c.label === 'حالة الاستلام' ? 'نوع المساعدة المستلمة' : c.label);
             const colWidths = activeCols.map(c => c.width);
 
             const dataRows = cycleDeliveries.map((del, idx) => {
                 const ben = benMap.get(del.beneficiaryId);
                 return activeCols.map(c =>
-                    c.key === 'status' ? cycle.type : getExportCellValue(c.key, { idx, ben, del, cycle })
+                    c.key === 'status' ? (del.aidType || cycle.type) : getExportCellValue(c.key, { idx, ben, del, cycle })
                 );
             });
 
@@ -2642,7 +2564,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             const q = rawQuery.toLowerCase();
 
             const exactMatch = appState.beneficiaries.find(
-                b => b.nationalId.toLowerCase() === q || b.id.toLowerCase() === q
+                b => b.id.toLowerCase() === q
             );
             if (exactMatch) {
                 selectBeneficiaryForDelivery(exactMatch.id);
@@ -2651,7 +2573,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 
             const partialMatches = appState.beneficiaries.filter(
                 b => b.name.toLowerCase().includes(q) ||
-                     b.nationalId.toLowerCase().includes(q) ||
                      b.id.toLowerCase().includes(q)
             );
             if (partialMatches.length === 1) {
@@ -2679,7 +2600,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             const matches = [];
             for (let i = 0; i < appState.beneficiaries.length; i++) {
                 const b = appState.beneficiaries[i];
-                if (b.name.toLowerCase().includes(q) || b.nationalId.toLowerCase().includes(q) || b.id.toLowerCase().includes(q)) {
+                if (b.name.toLowerCase().includes(q) || b.id.toLowerCase().includes(q)) {
                     matches.push(b);
                     if (matches.length >= 12) break;
                 }
@@ -2709,8 +2630,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                                 <span class="badge badge-neutral mono">${escapeHtml(b.id)}</span>
                             </div>
                             <div style="font-size:13px; color:var(--text-muted); margin-top:3px;">
-                                <span>هوية: <strong class="mono">${escapeHtml(b.nationalId)}</strong></span>
-                                <span> • ${escapeHtml(b.category)}</span>
+<span class="mono">${escapeHtml(b.id)}</span>
                             </div>
                         </div>
 
@@ -2742,7 +2662,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             }).join('');
         }
 
-        function instantDeliverBeneficiary(benId) {
+        function instantDeliverBeneficiary(benId, details) {
             const cycle = getActiveCycle();
             const ben = appState.beneficiaries.find(b => b.id === benId);
             if (!cycle || !ben) return;
@@ -2754,13 +2674,16 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                 return;
             }
 
-            const newDelivery = {
+            if (!details) { openDeliveryDetails(ben, cycle); return; }
+
+      const newDelivery = {
                 id: 'DEL-' + Date.now().toString().slice(-6) + '-' + Math.floor(Math.random() * 90 + 10),
                 cycleId: cycle.id,
                 beneficiaryId: ben.id,
                 timestamp: new Date().toISOString(),
                 distributor: currentDistributorName || document.getElementById('distributor-name-input')?.value.trim() || 'موزع ميداني',
-                notes: 'تسليم ميداني سريع',
+                aidType: details.aidType,
+        notes: details.notes,
                 hasSignature: false
             };
 
@@ -2772,7 +2695,47 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             showToast(`تم التسليم بنجاح للمستفيد: ${ben.name} ✓`, 'success');
         }
 
-        function undoInstantDelivery(benId) {
+        function aidFieldsHtml(prefix, cycle) {
+      const types = [...new Set([cycle.type, 'طرد غذائي', 'قسيمة نقدية', 'طرد صحي', 'بطانيات', 'خيمة',
+        ...appState.deliveries.map(d => d.aidType)].filter(Boolean))];
+      const label = 'display:block; font-size:12.5px; font-weight:800; color:var(--text-muted); margin-bottom:4px;';
+      return `
+        <div>
+          <label for="${prefix}-aid" style="${label}">نوع المساعدة</label>
+          <input type="text" id="${prefix}-aid" list="${prefix}-aid-list" value="${escapeHtml(cycle.type || '')}" onfocus="this.select()" class="input-field">
+          <datalist id="${prefix}-aid-list">${types.map(t => `<option value="${escapeHtml(t)}"></option>`).join('')}</datalist>
+        </div>`;
+    }
+
+    function openDeliveryDetails(ben, cycle) {
+      document.getElementById('modal-delivery-details')?.remove();
+      const box = document.createElement('div');
+      box.id = 'modal-delivery-details';
+      box.className = 'modal-overlay';
+      box.innerHTML = `
+        <div class="modal-box" style="display:flex; flex-direction:column; gap:14px;">
+          <h3 style="font-weight:900; font-size:17px;">تسليم: ${escapeHtml(ben.name)}</h3>
+          ${aidFieldsHtml('quick', cycle)}
+          <div>
+            <label for="quick-notes" style="display:block; font-size:12.5px; font-weight:800; color:var(--text-muted); margin-bottom:4px;">ملاحظات</label>
+            <textarea id="quick-notes" rows="3" placeholder="اختياري" class="input-field"></textarea>
+          </div>
+          <button type="button" id="quick-ok" class="btn btn-emerald" style="width:100%; padding:13px;">تأكيد التسليم</button>
+          <button type="button" id="quick-cancel" class="btn btn-subtle" style="width:100%; padding:11px;">إلغاء</button>
+        </div>`;
+      document.body.appendChild(box);
+      box.querySelector('#quick-cancel').onclick = () => box.remove();
+      box.querySelector('#quick-ok').onclick = () => {
+        const details = {
+          aidType: box.querySelector('#quick-aid').value.trim() || cycle.type,
+          notes: box.querySelector('#quick-notes').value.trim()
+        };
+        box.remove();
+        instantDeliverBeneficiary(ben.id, details);
+      };
+    }
+
+    function undoInstantDelivery(benId) {
             const cycle = getActiveCycle();
             const ben = appState.beneficiaries.find(b => b.id === benId);
             if (!cycle || !ben) return;
@@ -2830,8 +2793,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                                 <strong>${escapeHtml(ben.name)}</strong>
                             </div>
                             <div style="display:flex; justify-content:space-between;">
-                                <span style="color:var(--text-muted);">رقم الهوية / الرقم التسلسلي:</span>
-                                <strong class="mono">${escapeHtml(ben.nationalId)} (${escapeHtml(ben.id)})</strong>
+                                <span style="color:var(--text-muted);">الرقم التسلسلي:</span>
+                                <strong class="mono">${escapeHtml(ben.id)}</strong>
                             </div>
                             <div style="display:flex; justify-content:space-between; color:var(--red-600);">
                                 <span>تاريخ ووقت الاستلام السابق:</span>
@@ -2868,14 +2831,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 
                     <div class="kpi-grid" style="background:var(--bg-surface-alt); padding:12px; border-radius:14px; font-size:13.5px;">
                         <div>
-                            <span style="font-size:12px; color:var(--text-muted); display:block;">رقم الهوية الوطنية</span>
-                            <strong class="mono">${escapeHtml(ben.nationalId)}</strong>
-                        </div>
-                        <div>
-                            <span style="font-size:12px; color:var(--text-muted); display:block;">الفئة</span>
-                            <strong>${escapeHtml(ben.category)}</strong>
-                        </div>
-                        <div>
                             <span style="font-size:12px; color:var(--text-muted); display:block;">الرقم التسلسلي</span>
                             <strong class="mono">${escapeHtml(ben.id)}</strong>
                         </div>
@@ -2889,7 +2844,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                         <canvas id="signature-pad"></canvas>
                     </div>
 
-                    <div>
+                    ${aidFieldsHtml('delivery', cycle)}
+
+          <div>
                         <label style="display:block; font-size:12.5px; font-weight:800; color:var(--text-muted); margin-bottom:4px;">ملاحظات التسليم الميداني</label>
                         <input type="text" id="delivery-note-input" placeholder="مثال: استلم بالهوية الشخصية، أو استلم بالوكالة..." class="input-field">
                     </div>
@@ -2928,7 +2885,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                 beneficiaryId: benId,
                 timestamp: new Date().toISOString(),
                 distributor: currentDistributorName || document.getElementById('distributor-name-input')?.value.trim() || 'موزع ميداني',
-                notes: note,
+                aidType: document.getElementById('delivery-aid')?.value.trim() || cycle.type,
+        notes: note,
                 hasSignature: signaturePadHasDrawn
             };
 
@@ -3080,7 +3038,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             let filtered = appState.beneficiaries.filter(b => {
                 const matchesSearch = !searchQuery ||
                                       b.name.toLowerCase().includes(searchQuery) || 
-                                      b.nationalId.toLowerCase().includes(searchQuery) || 
                                       b.id.toLowerCase().includes(searchQuery);
                 const isDelivered = deliveredSet.has(b.id);
                 const matchesStatus = statusFilter === 'all' || 
@@ -3120,8 +3077,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                                 }
                             </div>
                             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; font-size:13px; color:var(--text-muted); margin-top:4px;">
-                                <span style="display:inline-flex; align-items:center; gap:4px;">${SVG_ICONS.idCard} <span class="mono">${escapeHtml(b.nationalId)}</span></span>
-                                <span class="badge badge-neutral">${escapeHtml(b.category)}</span>
                                 ${b.phone ? `<span class="mono">${escapeHtml(b.phone)}</span>` : ''}
                                 ${Object.entries(b.extra || {}).map(([k, v]) => `<span>${escapeHtml(k)}: ${escapeHtml(v)}</span>`).join('')}
                             </div>
@@ -3181,11 +3136,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                 titleEl.textContent = 'تعديل بيانات المستفيد';
                 bannerEl.classList.add('hidden');
                 document.getElementById('input-ben-name').value = ben.name;
-                document.getElementById('input-ben-nid').value = ben.nationalId;
                 document.getElementById('input-ben-phone').value = ben.phone || '';
                 document.getElementById('input-ben-members').value = ben.extra?.['عدد أفراد الأسرة'] || '';
-                document.getElementById('input-ben-category').value = ben.category;
-                document.getElementById('input-ben-address').value = ben.address || '';
             } else {
                 titleEl.textContent = 'تسجيل مستفيد جديد';
                 bannerEl.classList.remove('hidden');
@@ -3194,28 +3146,29 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             openModalById('modal-beneficiary-form');
         }
 
+        function nameKeyOf(n) {
+            return String(n || '').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim();
+        }
+
         function handleSaveBeneficiary(e) {
             e.preventDefault();
             const editId = document.getElementById('edit-ben-id').value.trim();
             const name = document.getElementById('input-ben-name').value.trim() || 'بدون اسم';
-            const nationalId = document.getElementById('input-ben-nid').value.trim();
             const phone = document.getElementById('input-ben-phone').value.trim();
-            const category = document.getElementById('input-ben-category').value;
-            const address = document.getElementById('input-ben-address').value.trim();
             const members = document.getElementById('input-ben-members').value.trim();
 
+            const old = appState.beneficiaries.find(b => b.id === editId);
+            if (name !== 'بدون اسم' && (!old || nameKeyOf(old.name) !== nameKeyOf(name)) &&
+                appState.beneficiaries.some(b => b.id !== editId && nameKeyOf(b.name) === nameKeyOf(name))) {
+                showToast('هذا الاسم مسجل مسبقاً، لم تتم الإضافة', 'error');
+                return;
+            }
+
             if (editId) {
-                if (appState.beneficiaries.some(b => nationalId && b.id !== editId && b.nationalId === nationalId)) {
-                    showToast('رقم الهوية مسجل لمستفيد آخر!', 'error');
-                    return;
-                }
                 const target = appState.beneficiaries.find(b => b.id === editId);
                 if (target) {
                     target.name = name;
-                    target.nationalId = nationalId;
                     target.phone = phone;
-                    target.category = category;
-                    target.address = address;
                     target.extra = { ...target.extra, 'عدد أفراد الأسرة': members };
                     window.cloudSync.upsertBeneficiary(target);
                 }
@@ -3226,13 +3179,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                 return;
             }
 
-            if (appState.beneficiaries.some(b => nationalId && b.nationalId === nationalId)) {
-                showToast('رقم الهوية هذا مسجل مسبقاً في النظام!', 'error');
-                return;
-            }
 
             const nextNum = 1001 + appState.beneficiaries.length + Math.floor(Math.random() * 90);
-            const newBen = { id: `AID-${nextNum}`, name, nationalId, phone, category, address, extra: members ? { 'عدد أفراد الأسرة': members } : {} };
+            const newBen = { id: `AID-${nextNum}`, name, nationalId: '', phone, category: '', address: '', extra: members ? { 'عدد أفراد الأسرة': members } : {} };
 
             appState.beneficiaries.push(newBen);
             saveState();
@@ -3323,8 +3272,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             currentSelectedBeneficiaryId = ben.id;
             document.getElementById('card-ben-code').textContent = `الرقم التسلسلي: ${ben.id}`;
             document.getElementById('card-ben-name').textContent = ben.name;
-            document.getElementById('card-ben-nid').textContent = ben.nationalId;
-            document.getElementById('card-ben-meta').textContent = `${ben.category}${ben.address ? ' - ' + ben.address : ''}`;
             openModalById('modal-info-card');
         }
 
@@ -3367,8 +3314,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 
         function downloadExcelTemplate() {
             const sampleData = [
-                { 'الاسم الكامل': 'محمود سالم عبد الرحمن', 'رقم الهوية': '908877665', 'الفئة': 'نازحين', 'رقم الهاتف': '0599112233', 'الرقم التسلسلي': 'AID-2001' },
-                { 'الاسم الكامل': 'مريم علي حسن منصور', 'رقم الهوية': '807766554', 'الفئة': 'أيتام', 'رقم الهاتف': '0598445566', 'الرقم التسلسلي': 'AID-2002' }
+                { 'الاسم الكامل': 'محمود سالم عبد الرحمن', 'رقم الهاتف': '0599112233', 'الرقم التسلسلي': 'AID-2001' },
+                { 'الاسم الكامل': 'مريم علي حسن منصور', 'رقم الهاتف': '0598445566', 'الرقم التسلسلي': 'AID-2002' }
             ];
 
             if (typeof XLSX !== 'undefined') {
@@ -3382,9 +3329,9 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                 return;
             }
 
-            let csv = '\uFEFFالاسم الكامل,رقم الهوية,الفئة,رقم الهاتف,الرقم التسلسلي\n';
+            let csv = '\uFEFFالاسم الكامل,رقم الهاتف,الرقم التسلسلي\n';
             sampleData.forEach(r => {
-                csv += `"${r['الاسم الكامل']}","${r['رقم الهوية']}","${r['الفئة']}","${r['رقم الهاتف']}","${r['الرقم التسلسلي']}"\n`;
+                csv += `"${r['الاسم الكامل']}","${r['رقم الهاتف']}","${r['الرقم التسلسلي']}"\n`;
             });
             downloadTextFile(csv, 'قالب_استيراد_المستفيدين.csv', 'text/csv;charset=utf-8;');
             showToast('تم تحميل قالب CSV الجاهز (وضع بدون إنترنت)', 'success');
@@ -3474,7 +3421,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             let headerRowIndex = 0;
             for (let r = 0; r < Math.min(10, matrix.length - 1); r++) {
                 const rowText = matrix[r].map(c => String(c || '')).join(' ');
-                if ((rowText.includes('اسم') || rowText.includes('الاسم')) && (rowText.includes('هوية') || rowText.includes('الهوية'))) {
+      if (rowText.includes('اسم')) {
                     headerRowIndex = r;
                     break;
                 }
@@ -3513,12 +3460,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         }
 
         function populateColumnMappingSelects(headers) {
-            document.getElementById('excel-extra-cols').innerHTML = headers.map((h, i) =>
+            document.getElementById('excel-extra-cols').innerHTML = headers.map((h, i) => /هوية|فئة|عنوان/.test(h) ? '' :
                 `<label style="display:inline-flex; gap:5px; font-size:13px;"><input type="checkbox" class="excel-extra" value="${i}" onchange="rebuildExcelPreview()"> ${escapeHtml(h)}</label>`).join('');
             const fields = [
                 { id: 'map-col-name', required: true, keywords: ['اسم رب', 'الاسم', 'اسم', 'name', 'fullname', 'مستفيد'] },
-                { id: 'map-col-nid', required: true, keywords: ['هوية رب', 'رقم الهوية', 'هوية', 'الهوية', 'national', 'وثيقة'] },
-                { id: 'map-col-category', required: false, keywords: ['مخيم', 'فئة', 'الفئة', 'تصنيف', 'category', 'type'] },
                 { id: 'map-col-members', required: false, keywords: ['عدد افراد', 'عدد الافراد', 'افراد', 'members'] },
                 { id: 'map-col-phone', required: false, keywords: ['جوال', 'هاتف', 'موبايل', 'تلفون', 'phone', 'mobile'] },
                 { id: 'map-col-id', required: false, keywords: ['تسلسلي', 'معرف', 'serial', 'aid', 'id'] }
@@ -3576,12 +3521,12 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                 const phone = idxPhone >= 0 ? String(row[idxPhone] || '').trim() : '';
                 const customId = idxId >= 0 ? String(row[idxId] || '').trim() : '';
 
-                const nameKey = name.replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ');
+                const nameKey = nameKeyOf(name);
                 const sameName = nameKey ? appState.beneficiaries.find(b =>
                     (!nationalId || !b.nationalId) &&
-                    b.name.trim().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ') === nameKey) : null;
+                    nameKeyOf(b.name) === nameKey) : null;
                 const existingMatch = (nationalId ? existingByNid.get(nationalId) : null) || (customId ? existingById.get(customId.toLowerCase()) : null) || sameName;
-                const batchKey = nationalId || (nameKey ? `N:${nameKey}` : '');
+                const batchKey = nameKey ? `N:${nameKey}` : '';
                 const isBatchDup = (batchKey && seenInBatch.has(batchKey)) || (customId && seenInBatch.has(`ID:${customId.toLowerCase()}`));
 
                 if (batchKey) seenInBatch.add(batchKey);
@@ -3634,7 +3579,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
             if (!tbody) return;
 
             if (excelComputedPreviewRows.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" style="padding:16px; text-align:center; color:var(--text-muted);">اختر عموداً واحداً على الأقل لعرض المعاينة.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="4" style="padding:16px; text-align:center; color:var(--text-muted);">اختر عموداً واحداً على الأقل لعرض المعاينة.</td></tr>`;
                 return;
             }
 
@@ -3643,13 +3588,11 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                 <tr>
                     <td><span class="badge ${r.badgeClass}">${r.actionLabel}</span></td>
                     <td style="font-weight:800;">${escapeHtml(r.name)}<br><small>${escapeHtml(Object.entries(r.extra).map(([k, v]) => `${k}: ${v}`).join(' • '))}</small></td>
-                    <td class="mono">${escapeHtml(r.nationalId)}</td>
-                    <td>${escapeHtml(r.category)}</td>
                     <td class="mono">${escapeHtml(r.phone || '-')}</td>
                     <td class="mono" style="color:var(--text-muted);">${escapeHtml(r.customId || 'تلقائي')}</td>
                 </tr>
             `).join('') + (excelComputedPreviewRows.length > 50 ? `
-                <tr><td colspan="6" style="padding:10px; text-align:center; font-weight:800; color:var(--brand-500); background:var(--brand-50);">
+                <tr><td colspan="4" style="padding:10px; text-align:center; font-weight:800; color:var(--brand-500); background:var(--brand-50);">
                     يتم عرض أول 50 صف للمعاينة — سيتم استيراد جميع الصفوف المطابقة (${excelComputedPreviewRows.length} صف) عند الاعتماد
                 </td></tr>
             ` : '');
@@ -3678,8 +3621,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                             const existingBen = appState.beneficiaries.find(b => b.id === item.existingId);
                             if (existingBen) {
                                 if (item.name) existingBen.name = item.name;
-                                if (item.nationalId) existingBen.nationalId = item.nationalId;
-                                if (item.hasCategory) existingBen.category = item.category;
                                 if (item.phone) existingBen.phone = item.phone;
                                 existingBen.extra = { ...existingBen.extra, ...item.extra };
                                 updatedCount++;
@@ -3701,10 +3642,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
                 const newBenObj = {
                     id: newId,
                     name: item.name || 'بدون اسم',
-                    nationalId: item.nationalId,
+                    nationalId: '',
                     phone: item.phone || '',
-                    category: item.category || 'نازحين',
-                    address: '',
                     extra: item.extra
                 };
                 appState.beneficiaries.push(newBenObj);
